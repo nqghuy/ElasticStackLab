@@ -19,8 +19,8 @@ env/
 
 detection-rules/
 note.txt
-tables/
-tex/
-generate_tex.py
-tmp.csv
-not_detect.csv
+/src/tables/
+/src/tex/
+/src/generate_tex.py
+/src/tmp.csv
+/src/not_detect.csv
