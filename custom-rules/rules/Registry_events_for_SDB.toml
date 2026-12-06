@@ -50,7 +50,10 @@ index = [
 
 query = '''
 registry where host.os.type == "windows" and event.code: ("12", "13", "14") and
-registry.path: "*SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags*"  
+registry.path : (
+    "*\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\InstalledSDB*",
+    "*\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Custom\\*"
+  )
 '''
 
 filters = []

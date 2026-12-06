@@ -23,13 +23,6 @@ ATOMIC_TIMEOUT = 100
 
 TECHNIQUE_RE = re.compile(r"T\d{4}(\.\d{3})?")
 
-
-def _now_iso() -> str:
-    return datetime.now(timezone.utc).strftime(
-        "%Y-%m-%dT%H:%M:%S.000Z"
-    )
-
-
 def _append_log(text: str) -> None:
     Path(STDOUT_LOG).parent.mkdir(parents=True, exist_ok=True)
     with open(STDOUT_LOG, "a", encoding="utf-8") as f:

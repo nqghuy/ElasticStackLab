@@ -465,7 +465,7 @@ def chart_technique_status(stats, outpath, title="Phân loại kỹ thuật theo
 
     bars = ax.barh([labels[k] for k in order], values, color=[colors[k] for k in order])
     ax.invert_yaxis()
-    ax.set_xlabel("Số kỹ thuật")
+    ax.set_xlabel("Số technique")
     ax.set_title(title)
     for bar, v in zip(bars, values):
         ax.text(bar.get_width() + 0.2, bar.get_y() + bar.get_height() / 2,
@@ -610,7 +610,7 @@ def _render_heatmap(techniques, matrix, real_test_no, outpath, rotated=False,
         ax.set_xlabel("Kỹ thuật", fontsize=16)
 
     if title is None:
-        title = "Kết quả của từng Atomic Test với rule mặc định"
+        title = "Kết quả của từng Atomic Test với Prebuilt Rules"
     ax.set_title(title + (" (xoay)" if rotated else ""), fontsize=19, pad=14)
 
     if n_rows * n_cols <= 800:
@@ -629,7 +629,7 @@ def _render_heatmap(techniques, matrix, real_test_no, outpath, rotated=False,
         ("Không có rule", COLOR_MUTEDGRAY),
     ]
     if include_custom_legend:
-        legend_items.append(("Phát hiện bởi rule bổ sung", COLOR_BLUE))
+        legend_items.append(("Phát hiện bởi Custom Rules", COLOR_BLUE))
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, c in legend_items]
     # fig.legend (figure-fraction coordinates), NOT ax.legend with a
     # negative bbox_to_anchor in axes-fraction coordinates: axes-fraction
@@ -1223,7 +1223,7 @@ def write_detection_source_charts(rows, results, stats, outdir,
     if os.path.exists(legacy_clean_heatmap):
         os.remove(legacy_clean_heatmap)
     chart_detection_coverage(
-        default_detected, default_undetected, "Tỷ lệ phát hiện với rule mặc định",
+        default_detected, default_undetected, "Tỷ lệ phát hiện với Prebuilt Rules",
         os.path.join(charts_dir, "05_default_rules_coverage.png"),
     )
     chart_detection_coverage(
@@ -1235,7 +1235,7 @@ def write_detection_source_charts(rows, results, stats, outdir,
         default_chart_results,
         os.path.join(charts_dir, "07_default_rules_heatmap.png"),
         custom_only_keys=custom_only_keys, default_only=True,
-        title="Kết quả phát hiện với từng Atomic Test với rule mặc định",
+        title="Kết quả phát hiện với từng Atomic Test với Prebuilt Rules",
         include_custom_legend=False,
     )
     chart_technique_heatmap(
@@ -1252,7 +1252,7 @@ def write_detection_source_charts(rows, results, stats, outdir,
         os.path.join(charts_dir, "11_default_rules_heatmap_without_failed_tests.png"),
         custom_only_keys=chart_custom_only_keys,
         default_only=True,
-        title="Kết quả phát hiện với từng Atomic Test với rule mặc định",
+        title="Kết quả phát hiện với từng Atomic Test với Prebuilt Rules",
         include_custom_legend=False,
     )
     chart_technique_heatmap(
@@ -1264,7 +1264,7 @@ def write_detection_source_charts(rows, results, stats, outdir,
     )
     chart_technique_status(
         default_chart_stats, os.path.join(charts_dir, "09_default_rules_technique_status.png"),
-        "Phân loại kết quả phát hiện theo kỹ thuật với rule mặc định",
+        "Phân loại kết quả phát hiện theo kỹ thuật với Prebuilt Rules",
     )
     chart_technique_status(
         combined_chart_stats, os.path.join(charts_dir, "10_default_plus_custom_technique_status.png"),

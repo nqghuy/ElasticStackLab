@@ -187,9 +187,14 @@ def build_table(category, techs, techniques):
     slug = slugify(category)
     caption = CAPTIONS.get(category, f"Các Atomic Test thuộc nhóm {category}")
     label = "tab:" + slug.replace("_", "-")
+    third_column = (
+        "Prebuilt Rules phát hiện nhưng chưa ánh xạ đủ technique"
+        if category == "Không ánh xạ"
+        else "Chú thích"
+    )
     header = (
         r"\textbf{Technique/Sub-technique} & \textbf{Atomic Test} "
-        r"& \textbf{Chú thích} \\"
+        rf"& \textbf{{{latex_escape(third_column)}}} \\"
     )
 
     test_col_width = "6.2cm" if category == "No rule" else "5.5cm"
@@ -390,7 +395,7 @@ def build_custom_rule_descriptions_tex(csv_path):
 
     lines = [
         "% Tự sinh từ rule.csv bởi generate_tex.py; không chỉnh sửa thủ công.",
-        r"Sau quá trình phân tích, khóa luận đã bổ sung \CustomRulesWritten Custom Rules bao gồm:",
+        r"Sau quá trình phân tích, khóa luận đã bổ sung \CustomRulesWritten{} Custom Rules bao gồm:",
         r"\begin{enumerate}",
     ]
     for name, description in entries:
@@ -554,14 +559,11 @@ def build_detection_summary_tex(results_path, atomic_log, pipeline_log):
             f"{prefix}TechniquesNotDetected": scoped["status_count"].get("Not detected", 0),
             f"{prefix}TechniquesNoRule": scoped["status_count"].get("No rule", 0),
         })
-    # TeX consumes ordinary source whitespace after a control word such as
-    # \DefaultTestsIncluded. Add an explicit control-space to count macros;
-    # rates also include their percent sign and trailing control-space.
+    # Keep macros free of trailing whitespace so punctuation can follow them
+    # directly. Callers use {} when the following source space is significant.
     for name, value in list(macros.items()):
         if name.endswith("DetectionRate"):
-            macros[name] = rf"{value}\%\ "
-        elif isinstance(value, int):
-            macros[name] = rf"{value}\ "
+            macros[name] = rf"{value}\%"
     lines = [
         "% Tự sinh bởi generate_tex.py; không chỉnh sửa thủ công.",
         "% Nạp trong luận văn bằng: \\input{.../tex/detection_statistics.tex}",

@@ -78,7 +78,11 @@ any where host.os.type == "windows" and
   (
     process.command_line: "*Software\\Microsoft\\Windows\\Windows Error Reporting*" and
     process.command_line: "*DontShowUI*"
-  ) 
+  ) or
+  (
+    process.command_line: "*Software\\Microsoft\\Terminal Server Client*" and
+    process.command_line: "*AuthenticationLevelOverride*"
+  )
 )
 '''
 

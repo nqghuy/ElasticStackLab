@@ -1,23 +1,11 @@
 """
 main.py
--------
-Entrypoint for the Atomic Red Team + Elastic detection pipeline.
-Coordinates: test_planner -> atomic_runner -> elastic_client -> result_store.
- 
-Pass -o/--output to override #1 with a single explicit file for the
-whole run instead of auto-naming per technique (still also written to
-the shared file, unless -o already points at it).
  
 Usage:
     python3 main.py                          # run all pending tests (resume by default)
     python3 main.py --fresh                  # wipe previous results and logs, start over
     python3 main.py --plan other.json
     python3 main.py -t T1053.005             # writes output/results_T1053.005.jsonl + results.jsonl
-    python3 main.py -t T1053.005 -t T1547.001   # writes results_T1053.005.jsonl AND
-                                                 # results_T1547.001.jsonl (each separate)
-                                                 # + results.jsonl (combined)
-    python3 main.py -t T1053.005 -o output/custom.jsonl   # writes custom.jsonl + results.jsonl
-                                                            # (no per-technique file, -o overrides it)
 """
 
 import argparse
@@ -42,49 +30,7 @@ def setup_logging() -> None:
         ],
     )
 
-def run_single_test(settings, test, rule_map) -> TestResult:
-    rule_ids = rule_map.by_technique.get(test.technique, [])
-    has_rule = bool(rule_ids)
-    
-    try: 
-        start, end = atomic_runner.run_atomic_tests(settings, [test])
-    except Exception as e:
-        logger.warning('Skipping %s %s due to run failure: %s', test.technique, test.test_number, e)
-
-        return TestResult(
-            technique=test.technique,
-            test_number=test.test_number,
-            has_rule=True,
-            status="failed",
-        )
-    # time.sleep(5) 
-    # elastic_client.trigger_rules(settings, rule_ids, start, end)
-    # time.sleep(2)
-    # remaining = elastic_client.wait_rules_completed(settings, rule_ids, end)
-    # if remaining:
-    #     logger.warning('Some rules did not finish in time: %s', remaining)
-
-    # alerts = elastic_client.fetch_matching_alerts(settings, test.technique, end, start, end)
-    if not has_rule:
-        logger.info('No detection rules for this technique %s %s', test.technique, test.test_number)
-        return TestResult(
-            technique=test.technique,
-            test_number=test.test_number,
-            has_rule=False,
-            status="no_rule",
-        )
-   
-    return TestResult(
-        technique=test.technique,
-        test_number=test.test_number,
-        has_rule=True,
-        start_time=start,
-        end_time=end,
-        alerts=[],
-        status="undetected",
-    )
-
-def run_pipeline(settings, plan_path: str, output_arg, technique_filter: set[str] | None, fresh: bool = False) -> None:
+def run_pipeline(settings, plan_path: str, technique_filter: set[str] | None, fresh: bool = False) -> None:
     st = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     if fresh:
         logger.info("Fresh run requested, clearing previous results")
@@ -164,10 +110,6 @@ def parse_args() -> argparse.Namespace:
                          help="Only run this technique (e.g. -t T1053.005). Can be given "
                               "multiple times - each technique still gets its own dedicated "
                               "results file. If omitted, every technique in the plan is run.")
-    parser.add_argument("-o", "--output", default=None, metavar="PATH",
-                         help="Write every test in this run to this single file (in addition "
-                              "to the shared output/results.jsonl), instead of auto-naming a "
-                              "separate file per technique.")
     return parser.parse_args()
 
 def main() -> None:
@@ -179,7 +121,7 @@ def main() -> None:
         logger.info("Restricting run to technique(s): %s", sorted(technique_filter))
 
     settings = load_settings()
-    run_pipeline(settings, args.plan, args.output, technique_filter, args.fresh)
+    run_pipeline(settings, args.plan, technique_filter, args.fresh)
 
 if __name__ == '__main__':
     main()

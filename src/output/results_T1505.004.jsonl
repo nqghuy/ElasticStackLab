@@ -1,2 +1,2 @@
-{"technique": "T1505.004", "test_number": 1, "alerts": [], "has_rule": false, "start_time": "2026-11-11T05:34:43.119Z", "end_time": "2026-11-11T05:34:45.955Z", "status": "no_rule"}
-{"technique": "T1505.004", "test_number": 2, "alerts": [], "has_rule": false, "start_time": "2026-11-11T05:34:47.609Z", "end_time": "2026-11-11T05:34:53.131Z", "status": "no_rule"}
+{"technique": "T1505.004", "test_number": 1, "alerts": [], "has_rule": false, "start_time": "2026-12-05T20:45:12.190Z", "end_time": "2026-12-05T20:45:14.988Z", "status": "no_rule"}
+{"technique": "T1505.004", "test_number": 2, "alerts": [], "has_rule": false, "start_time": "2026-12-05T20:45:18.303Z", "end_time": "2026-12-05T20:45:23.696Z", "status": "no_rule"}

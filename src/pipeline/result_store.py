@@ -10,22 +10,6 @@ RESULTS_FILE = 'output/results.jsonl'
 PIPELINE_LOG = "logs/pipeline.log"
 ATOMIC_STDOUT_LOG = 'logs/atomic_stdout.log'
 
-def append(result: TestResult, technique, path: str = RESULTS_FILE) -> None:
-    if path is None:
-        path = RESULTS_FILE
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(RESULTS_FILE, 'a') as f:
-        f.write(json.dumps(asdict(result)))
-        f.write('\n')
-
-    technique_path = f'output/results_{technique}.jsonl'
-    os.makedirs(os.path.dirname(technique_path), exist_ok=True)
-    with open(technique_path, 'a') as f:
-        f.write(json.dumps(asdict(result)))
-        f.write('\n')
-
-
-
 def _dict_to_result(data: dict) -> TestResult:
     alerts = [Alert(**a) for a in data.get('alerts', [])]
     return TestResult(

@@ -175,7 +175,7 @@ T1546.001,1,Detected with custom rules,,Change Default File Association Via Asso
 T1546.002,1,Detected with custom rules,,Suspicious Copy From or To System Directory
 T1546.003,1,Failed,,
 T1546.003,2,Detected by default rules,Suspicious WMI Event Subscription Created,
-T1546.003,3,Detected by default rules,Mofcomp Activity; Suspicious WMI Event Subscription Created,
+T1546.003,3,Detected by default rules,Mofcomp Activity,
 T1546.007,1,Detected by default rules,Netsh Helper DLL,
 T1546.008,1,Detected with custom rules,,Image File Execution Options Injection V2
 T1546.008,2,Detected with custom rules,,Suspicious Copy From or To System Directory

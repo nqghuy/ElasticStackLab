@@ -29,8 +29,8 @@
 - Persistent Scripts in the Startup Directory: 20 time(s)
 - Service Control Spawned via Script Interpreter: 18 time(s)
 - Modification of BitLocker FVE Policy via Registry: 18 time(s)
-- Persistence via Microsoft Office AddIns: 16 time(s)
 - Windows Explorer Functionality Restriction: 16 time(s)
+- Persistence via Microsoft Office AddIns: 15 time(s)
 
 ## 4. Technique detail
 
